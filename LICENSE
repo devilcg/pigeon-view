@@ -1,0 +1,15 @@
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+pigeon-view — fullscreen analog FPV inside DJI Goggles 2
+Copyright (C) 2026 devilcg (Jounghwan)
+
+This project builds on and ports AGPL-3.0 upstream work (natartos / Eyepiece /
+shramko-analog-fpv-link); see THIRD_PARTY.md. It is therefore licensed
+AGPL-3.0-or-later.
+
+Before the first public release, add the full GNU Affero General Public License
+v3 text here (https://www.gnu.org/licenses/agpl-3.0.txt) and keep every upstream
+NOTICE/attribution from THIRD_PARTY.md.
+
+This program is distributed WITHOUT ANY WARRANTY, without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

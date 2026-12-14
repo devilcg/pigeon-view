@@ -1,0 +1,15 @@
+# build artifacts
+/dist/
+/build/
+*.o
+*.so
+*.elf
+# captures / scratch
+*.raw
+*.iq
+*.bin
+*.log
+# local device backups (never commit goggle firmware/cali)
+/backups/
+vendor_modem_firmware/
+cali_sdr/
