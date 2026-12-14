@@ -66,7 +66,9 @@ code built in B.
    watchdog restores even on cable-pull.
 
 Full recipe, with the exact API calls and the **zero-code `test_disp` validation**, is
-in [docs/stage-B-plan.md](docs/stage-B-plan.md).
+in [docs/stage-B-plan.md](docs/stage-B-plan.md); the frame-path design (the traced
+`push_frame` / plane-6 / VOP-scaler pipeline) is in
+[docs/plane6-push-pipeline.md](docs/plane6-push-pipeline.md).
 
 ---
 
