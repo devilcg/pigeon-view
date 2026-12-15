@@ -76,4 +76,23 @@ Only after Step 2 passes:
 - **New (the actual work):** the plane-6 buffer allocation + `push_frame` pipeline, and
   the G2 port of the GOT-patch target.
 
+## Deploy UX — Try / Keep / Remove (target)
+
+Mirror the ephemeral-install UX that Shramko Goggles Link shipped for G3 analog in
+**v1.7.1** (one button, reversible), since our deploy is the same inject-then-restore
+pattern. `scripts/pigeon_deploy.sh` already has `deploy` + `stop`; the end state:
+
+- **Try** — install + run until the goggle is powered off (nothing persistent). This is
+  `pigeon_deploy deploy`; power-off clears it.
+- **Keep** — stage the files + make it start on boot, until the user presses **Remove**.
+  Remove restores the pre-install start-up from a copy taken before the install; after a
+  power-cycle the goggle is stock. (Adds a persist + a saved-stock-copy step to deploy.)
+- **Remove / Clean up** — `pigeon_deploy stop` plus deleting the staged `/vendor/natartos`
+  files and restoring any changed start-up.
+
+Rules carried from v1.7.1: while our output runs or is kept, do not also start DJI's
+Virtual Flight over it; read the goggle's state at start and refuse to stack. Everything
+stays off `/system`; Keep is reversible by design. This is UX layered on the verified
+Stage-B pipeline — it is **not** a reason to persist anything before B-H2 passes.
+
 ## Open unknowns → [porting-checklist.md](porting-checklist.md)
