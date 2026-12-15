@@ -9,10 +9,13 @@ LDLIBS  ?= -ldl
 
 .PHONY: all selftest check clean
 
-all: pv_plane.o
+all: pv_plane.o pv_decode.o
 
 pv_plane.o: pv_plane.c pv_plane.h
 	$(CC) $(CFLAGS) -c pv_plane.c -o pv_plane.o
+
+pv_decode.o: pv_decode.c pv_decode.h
+	$(CC) $(CFLAGS) -c pv_decode.c -o pv_decode.o
 
 selftest: pv_plane.c pv_plane_selftest.c pv_plane.h
 	$(CC) $(CFLAGS) pv_plane.c pv_plane_selftest.c -o pv_plane_selftest $(LDLIBS)
@@ -22,4 +25,4 @@ check: selftest
 	./pv_plane_selftest
 
 clean:
-	rm -f pv_plane.o pv_plane_selftest
+	rm -f pv_plane.o pv_decode.o pv_plane_selftest
