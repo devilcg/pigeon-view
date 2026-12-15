@@ -32,6 +32,10 @@ This is **ephemeral**, not a permanent firmware mod (the pattern this project is
 around): enable root for the session, inject into the display, and on stop / power-off
 everything is gone. Nothing is written to `/system`.
 
+Why no one has done this for G2 yet (the big root scene skips G2; the analog/display
+projects are all G3; DJI locks G2 by software): see
+[docs/g2-ecosystem-scan.md](docs/g2-ecosystem-scan.md).
+
 ---
 
 ## The two stages
