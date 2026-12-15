@@ -31,7 +31,8 @@
 typedef int (*push_frame_fn)(void *display_handle, int plane_id, void *frame_buf);
 
 /* Pixel-format code passed to `test_disp pushframe` in the documented example.
- * ⚠️ verify on hardware (B-H1 #4). Kept as a named constant, not a magic number. */
+ * ⚠️ verify on hardware (B-H1 #4); grammar notes in docs/test_disp-grammar.md.
+ * Kept as a named constant, not a magic number. */
 #define PV_TESTDISP_PUSH_FMT 13
 
 /* Where the test_disp backend stages a frame before `pushframe`. */
