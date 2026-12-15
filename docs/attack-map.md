@@ -78,10 +78,11 @@ The ~90% AP path is the one that works.)
 ### 3.2 The Pigeon SDR surface is fully mapped (✅ offline)
 
 `dji_hdvt_gnd` exposes:
-- `SDR_AP_CMD_SET_ANALOG_MODE` (analog mode), `SDR_AP_CMD_SEARCH_REQ` /
-  `SDR_AP_CMD_SELECT_UAV_REQ`, `SDR_AP_CMD_REQ_SDR_RT_STATUS`, etc.
+- `SDR_AP_CMD_SET_ANALOG_MODE` (set 1 / id 0x2E), `SDR_AP_CMD_SEARCH_REQ` (set 1 / id 0x3F) /
+  `SDR_AP_CMD_SELECT_UAV_REQ` (set 3 / id 0x40), `SDR_AP_CMD_REQ_SDR_RT_STATUS`, etc.
 - Low-level debug read/write: **set 3 / id `0x06` (read), id `0x07` (write)** —
   core-agnostic (AP0/AP1/DSP0–2/RTA7/M0), address + value.
+- Complete reference: see [C-T2 extraction table](c-t2-sdr-cmd-reference.md).
 
 ### 3.3 The one blocker (❌ unsolved for the whole ecosystem)
 
@@ -103,8 +104,8 @@ Service-domain routes and their status on ZV900 `10.00.81.84`:
 ### 3.4 Stage C roadmap (OpenDJI open-items order)
 
 1. Cross the service-domain boundary (patched `normal.img` via LK is the lead route).
-2. Extract exact cmd_set/id for `SDR_DEBUG_READ/WRITE`, `SET_ANALOG_MODE`, `SEARCH`,
-   `SELECT`, `ac103_change_usb_debug_mode`.
+2. ✅ **C-T2 (done):** Extract exact cmd_set/id for `SDR_DEBUG_READ/WRITE`, `SET_ANALOG_MODE`, `SEARCH`,
+   `SELECT` → see [cmd reference table](c-t2-sdr-cmd-reference.md).
 3. Open a Pigeon shell → enable ADB (`sys.usb.config`+adb, RNDIS `192.168.100.2:5555`).
 4. Map live SDR registers (read-only first; **no TX/PA/OTP writes**).
 5. `SET_ANALOG_MODE` → scan → dump IQ → **aerorush-demod** → plane-6 display.
