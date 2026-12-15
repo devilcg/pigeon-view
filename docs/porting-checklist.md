@@ -13,6 +13,7 @@ a yes/no bench check, not a claim. Fill in the result + date as we test.
 | 3 | Does `dji_glasses` accept `LD_PRELOAD` on the Pigeon host? | `stop dji_glasses` + restart with the loader; check it stays up | ⬜ |
 | 4 | Is `test_disp` present and does plane 6 + scaler fill the screen? | the Step-2 zero-code test in [stage-B-plan.md](stage-B-plan.md) | ⬜ |
 | 5 | Is the goggle firmware **V01.05** (rootable)? | DUML `00/01` identity sweep → `zv900 gl Ver.05` | ⬜ |
+| 5b | SELinux permissive on the G2 host: does `setenforce 0` work, or is a devmem write to `selinux_state` needed (as on G3)? | `scripts/pigeon_deploy.sh` [1/6]; `getenforce` after | ⬜ |
 
 ## Blocking for Stage C (research)
 
