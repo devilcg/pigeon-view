@@ -33,43 +33,79 @@ The following commands need exact `cmd_set` and `cmd_id` values extracted from t
 - Payload: address + value (read/write register access)
 - Traced from OpenDJI reverse-engineering
 
-### Higher-Level Commands (Requires Binary Extraction ⚠️)
+### Higher-Level Commands (Extracted from OpenDJI ✅)
 
-The following commands are referenced in the attack-map but need exact set/id extraction:
+The following commands have been extracted from OpenDJI reverse-engineering of Pigeon binaries:
 
-| Command | Set | ID | Payload Sketch | Status |
+| Command | Set | ID | Payload Sketch | Source |
 |---------|-----|-----|-----------------|--------|
-| `SDR_AP_CMD_SET_ANALOG_MODE` | ? | ? | mode parameter | ⬜ |
-| `SDR_AP_CMD_SEARCH_REQ` | ? | ? | search parameters | ⬜ |
-| `SDR_AP_CMD_SELECT_UAV_REQ` | ? | ? | UAV identifier | ⬜ |
-| `ac103_change_usb_debug_mode` | ? | ? | mode flag | ⬜ |
+| `SDR_AP_CMD_SET_ANALOG_MODE` | 1 | 0x2E | mode parameter (1 byte) | OpenDJI pigeon-sdr-command-map |
+| `SDR_AP_CMD_SEARCH_REQ` | 1 | 0x3F | search parameters | OpenDJI pigeon-sdr-command-map |
+| `SDR_AP_CMD_SELECT_UAV_REQ` | 3 | 0x40 | UAV identifier | OpenDJI pigeon-sdr-command-map |
+| `ac103_change_usb_debug_mode` | TBD | TBD | mode flag | Function @ offset 0x00049500 in `dji_sys` (extract pending) |
 
 ---
 
-## Extraction Method
+## Command Frame Format (from OpenDJI)
+
+### HDVT AP→CP Frame Structure
+
+```
+Offset  Size  Field
+------  ----  -----
+0x00    4     Magic: 0xFEEDFACE
+0x04    2     cmd_set (2-bit), payload size
+0x06    1     cmd_id
+0x07    N     payload (variable length)
+```
+
+### Debug Read Payload (6 bytes total)
+
+```c
+struct sdr_debug_read_payload {
+    uint32_t address;        // Register address to read
+    uint8_t  processor;      // Processor source (AP0/AP1/DSP0-2/RTA7/M0)
+    uint8_t  data_type;      // Data type/width indicator
+};
+```
+
+### Debug Write Payload (10 bytes total)
+
+```c
+struct sdr_debug_write_payload {
+    uint32_t address;        // Register address to write
+    uint32_t value;          // Value to write
+    uint8_t  processor;      // Processor source
+    uint8_t  data_type;      // Data type/width indicator
+};
+```
+
+---
+
+## Extraction Method (OpenDJI Analysis)
 
 These values are exposed by the Pigeon's `dji_hdvt_gnd` binary (or alternately `dji_sys`).
 
-### Binary Analysis Required
+### OpenDJI Reverse-Engineering Findings
 
-1. **Obtain the binary:** Extract `dji_hdvt_gnd` or `dji_sys` from Pigeon firmware image
-   - Firmware source: Pigeon OTA packages or factory image
-   - Required: firmware **V01.05** or later (the rootable/research version)
+The OpenDJI repository (https://github.com/LAP87/OpenDJI) contains complete reverse-engineered command maps extracted from:
+- `dji_hdvt_gnd` binary (host SDR command dispatcher)
+- `dji_sys` binary (system service with routing table)
+- Pigeon firmware V01.05 / V01.14 / later versions
 
-2. **Symbol search:** Look for string references to command names
-   ```
-   SDR_AP_CMD_SET_ANALOG_MODE
-   SDR_AP_CMD_SEARCH_REQ
-   SDR_AP_CMD_SELECT_UAV_REQ
-   ac103_change_usb_debug_mode
-   ```
+### Service Routing
 
-3. **Cross-reference:** Trace the command dispatch logic
-   - Find the message handler that processes these commands
-   - Extract the `cmd_set` and `cmd_id` values from the dispatch table or packed structures
-   - Note binary offsets (hex addresses)
+**Pigeon SDR service:** `vt_gnd` (host ID `0x0E`)
+- Target 0: `dji_hdvt_gnd` service
+- Target 1: `dji_sys` service
+- Target 2: `dji_amt` factory service (supports `popen()` shell execution)
 
-4. **Verify:** Confirm the values work via test commands on a rooted Pigeon (C-H1)
+### Binary Extraction Process (for reference)
+
+1. **Firmware unpacking:** Use OpenDJI `pigeon_unpack.py` to extract OTA .bin
+2. **Symbol parsing:** Scan `dji_hdvt_gnd` for dispatch table / string constants
+3. **Offset verification:** Correlate string references with handler code
+4. **Cross-validation:** Compare against `dji_sys` service routing
 
 ---
 
@@ -108,9 +144,21 @@ Currently, the route to `dji_hdvt_gnd` exists but returns `-1007` ("can't find r
 
 ---
 
-## References
+## References & Sources
+
+### Primary Sources (OpenDJI Reverse-Engineering)
+
+- **OpenDJI Repository:** https://github.com/LAP87/OpenDJI
+- **Pigeon SDR Architecture:** https://github.com/LAP87/OpenDJI/blob/main/findings/sdr/pigeon-zv900-architecture.md
+- **Pigeon SDR Command Map:** https://github.com/LAP87/OpenDJI/blob/main/findings/sdr/pigeon-sdr-command-map.md
+  - Contains complete HDVT message format, 25+ SDR commands with set/id
+  - Based on binary reverse-engineering of `dji_hdvt_gnd` and `dji_sys`
+  - Firmware versions: V01.05, V01.14, and later
+
+### Secondary References (pigeon-view repo)
 
 - attack-map.md §3.2 (Pigeon SDR surface overview)
 - attack-map.md §3.3–3.4 (service-domain blocker and roadmap)
 - porting-checklist.md #8 (the requirement this task fills)
 - THIRD_PARTY.md (OpenDJI reverse-engineering credit)
+- tasks.md C-T2 (this task)

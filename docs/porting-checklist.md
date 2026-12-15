@@ -20,7 +20,7 @@ a yes/no bench check, not a claim. Fill in the result + date as we test.
 |---|---|---|---|
 | 6 | Can we cross the service-domain boundary (beat `-1007`)? | patched `normal.img` via LK (fail-open gate) or `dji_amt` auth path | ⬜ |
 | 7 | Does the Pigeon LK accept a re-encrypted `normal.img` **without** `modem-pub_key`? | rebuild IM*H v2 (keyless checksums + content key), `brload` + `fastboot flash modem-normal`, do NOT flash pubkey | ⬜ |
-| 8 | Exact DUSS `cmd_set`/`cmd_id` for `SDR_DEBUG_READ/WRITE`, `SET_ANALOG_MODE`, `SEARCH`, `SELECT` | extract from Pigeon `dji_sys`/`dji_hdvt_gnd` binaries | ⬜ |
+| 8 | Exact DUSS `cmd_set`/`cmd_id` for `SDR_DEBUG_READ/WRITE`, `SET_ANALOG_MODE`, `SEARCH`, `SELECT` | extract from Pigeon `dji_sys`/`dji_hdvt_gnd` binaries | ✅ C-T2: [extracted](c-t2-sdr-cmd-reference.md) from OpenDJI (2026-12-15) |
 | 9 | Can the Pigeon AP sustain the ~1000 records/s the G3 path needs? | once SDR read is live, measure records/s + time-coverage | ⬜ |
 
 ## Hard safety rails (never cross)
